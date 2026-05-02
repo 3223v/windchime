@@ -1,0 +1,618 @@
+.windchime-scene {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #fff8f2;
+  background:
+    radial-gradient(circle at 74% 18%, rgba(255, 238, 190, 0.42) 0 8%, transparent 21%),
+    radial-gradient(circle at 20% 22%, rgba(105, 229, 221, 0.3) 0 12%, transparent 30%),
+    radial-gradient(circle at 72% 70%, rgba(250, 119, 150, 0.24) 0 10%, transparent 34%),
+    linear-gradient(145deg, #111b2b 0%, #26345f 38%, #633157 68%, #f09872 100%);
+  isolation: isolate;
+}
+
+.windchime-scene::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255, 236, 178, 0.8) 0 1px, transparent 1.5px);
+  background-position: 0 0, 40px 80px;
+  background-size: 130px 130px, 180px 180px;
+  opacity: 0.55;
+  animation: stars 18s ease-in-out infinite alternate;
+}
+
+.windchime-scene::after {
+  position: absolute;
+  inset: auto -10% 0;
+  height: 36%;
+  content: "";
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(11, 24, 35, 0.7) 0 58%, transparent 59%),
+    linear-gradient(180deg, transparent, rgba(8, 13, 22, 0.78));
+  pointer-events: none;
+}
+
+.aurora {
+  position: absolute;
+  inset: -18% -12% auto;
+  height: 64%;
+  background:
+    conic-gradient(from 210deg at 38% 55%, transparent 0 12%, rgba(130, 244, 217, 0.34), transparent 34%),
+    conic-gradient(from 20deg at 72% 44%, transparent 0 16%, rgba(255, 193, 232, 0.36), transparent 38%),
+    linear-gradient(100deg, transparent, rgba(255, 232, 154, 0.13), transparent);
+  filter: blur(28px);
+  opacity: 0.86;
+  transform: rotate(-5deg);
+  animation: auroraDrift 12s ease-in-out infinite alternate;
+}
+
+.moon {
+  position: absolute;
+  top: 7vmin;
+  right: 10vmin;
+  width: clamp(84px, 12vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 26%, #fff 0 4%, transparent 5%),
+    radial-gradient(circle at 64% 58%, rgba(197, 170, 129, 0.22) 0 12%, transparent 13%),
+    radial-gradient(circle at 50% 50%, #fff9df, #ffd690 62%, rgba(255, 197, 117, 0.2) 69%);
+  box-shadow: 0 0 56px 24px rgba(255, 225, 160, 0.34), 0 0 130px rgba(255, 192, 128, 0.42);
+}
+
+.garden-silhouette {
+  position: absolute;
+  inset: auto -4% 0;
+  height: 31%;
+  background:
+    radial-gradient(ellipse at 18% 100%, #101821 0 22%, transparent 23%),
+    radial-gradient(ellipse at 45% 100%, #0b1520 0 28%, transparent 29%),
+    radial-gradient(ellipse at 78% 100%, #121622 0 25%, transparent 26%);
+  opacity: 0.75;
+}
+
+.poem {
+  position: absolute;
+  left: clamp(24px, 7vw, 96px);
+  top: clamp(38px, 12vh, 118px);
+  z-index: 4;
+  max-width: min(420px, calc(100vw - 48px));
+  text-shadow: 0 12px 38px rgba(21, 12, 25, 0.4);
+}
+
+.poem p {
+  margin: 0 0 10px;
+  color: #aceee6;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.poem h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4.2rem, 11vw, 10.2rem);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: 0;
+}
+
+.poem span {
+  display: block;
+  max-width: 330px;
+  margin-top: 24px;
+  color: rgba(255, 248, 232, 0.82);
+  font: 500 clamp(1rem, 1.6vw, 1.25rem) / 1.7 "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.windchime {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  z-index: 3;
+  width: min(82vw, 660px);
+  height: min(78svh, 700px);
+  transform: translate(-40%, -43%);
+  transform-origin: 50% 0;
+  animation: wholeSway 8s ease-in-out infinite;
+}
+
+.branch {
+  position: absolute;
+  left: 1%;
+  top: 5%;
+  width: 86%;
+  height: 82px;
+  border-top: 13px solid #352017;
+  border-radius: 50% 42% 0 0;
+  transform: rotate(-5deg);
+  box-shadow: 0 -8px 0 rgba(255, 230, 164, 0.1) inset;
+}
+
+.branch::before,
+.branch::after {
+  position: absolute;
+  content: "";
+  background: #352017;
+  border-radius: 999px;
+  transform-origin: left center;
+}
+
+.branch::before {
+  left: 9%;
+  top: -5px;
+  width: 190px;
+  height: 8px;
+  transform: rotate(22deg);
+}
+
+.branch::after {
+  right: -4%;
+  top: -8px;
+  width: 240px;
+  height: 10px;
+  transform: rotate(-15deg);
+}
+
+.branch-bloom {
+  position: absolute;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 58% 42% 62% 38%;
+  background: radial-gradient(circle at 30% 28%, #fff7ea, #ffb5ca 45%, #d65d86 90%);
+  box-shadow: 0 0 28px rgba(255, 152, 190, 0.72);
+}
+
+.bloom-one {
+  left: 20%;
+  top: -32px;
+}
+
+.bloom-two {
+  left: 68%;
+  top: -18px;
+  scale: 0.76;
+}
+
+.bloom-three {
+  left: 82%;
+  top: 12px;
+  scale: 0.58;
+}
+
+.halo-ring {
+  position: absolute;
+  left: 50%;
+  top: 13%;
+  width: min(54vw, 390px);
+  aspect-ratio: 1 / 0.32;
+  border: 2px solid rgba(255, 242, 194, 0.58);
+  border-radius: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  box-shadow: 0 0 36px rgba(255, 221, 154, 0.28), inset 0 0 28px rgba(160, 245, 234, 0.2);
+}
+
+.crown {
+  position: absolute;
+  left: 50%;
+  top: 15.2%;
+  width: min(45vw, 320px);
+  height: 60px;
+  border-radius: 50% 50% 48% 52%;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 240, 191, 0.45), rgba(255, 255, 255, 0.08)),
+    linear-gradient(180deg, #ffdf85, #9b6f3e);
+  box-shadow: 0 18px 36px rgba(33, 16, 17, 0.26), inset 0 3px 10px rgba(255, 255, 255, 0.52);
+  transform: translateX(-50%);
+}
+
+.crown span {
+  position: absolute;
+  top: 18px;
+  width: 11px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff4c5;
+  box-shadow: 0 0 18px #fff0ad;
+}
+
+.crown span:nth-child(1) {
+  left: 18%;
+}
+
+.crown span:nth-child(2) {
+  left: 49%;
+}
+
+.crown span:nth-child(3) {
+  right: 18%;
+}
+
+.chime-rack {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: 1px;
+  height: 1px;
+}
+
+.chime {
+  --tube-start: #fff;
+  --tube-mid: #aef7ee;
+  --tube-end: #427f95;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 62px;
+  height: var(--height);
+  transform: translateX(var(--x));
+  transform-origin: top center;
+  animation: chimeSwing 4.8s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.thread {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 252, 220, 0.9), rgba(255, 255, 255, 0.16));
+  box-shadow: 0 0 7px rgba(255, 248, 210, 0.85);
+}
+
+.bead {
+  position: absolute;
+  left: 50%;
+  top: 42px;
+  width: 18px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, white, #ffe7a1 34%, #d87867);
+  box-shadow: 0 0 22px rgba(255, 189, 121, 0.68);
+  transform: translateX(-50%);
+}
+
+.tube {
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  width: 38px;
+  height: calc(var(--height) - 112px);
+  border-radius: 20px 20px 25px 25px;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58) 18%, transparent 30%),
+    linear-gradient(90deg, var(--tube-start), var(--tube-mid) 44%, var(--tube-end));
+  box-shadow: inset 10px 0 16px rgba(255, 255, 255, 0.25), inset -12px 0 18px rgba(31, 36, 67, 0.3), 0 24px 42px rgba(21, 18, 35, 0.24);
+  transform: translateX(-50%);
+}
+
+.tube::after {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 7px;
+  height: 10px;
+  content: "";
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  filter: blur(0.3px);
+}
+
+.glint {
+  position: absolute;
+  left: 16px;
+  top: 102px;
+  width: 9px;
+  height: 54px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  filter: blur(1px);
+  opacity: 0.8;
+}
+
+.bell {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 24px;
+  height: 15px;
+  border-radius: 999px 999px 40% 40%;
+  background: linear-gradient(90deg, #fff7ce, #d89557 55%, #70431f);
+  box-shadow: 0 0 26px rgba(255, 213, 129, 0.62);
+  transform: translateX(-50%);
+}
+
+.chime-rose {
+  --tube-mid: #ffb4ca;
+  --tube-end: #a05a78;
+}
+
+.chime-aqua {
+  --tube-mid: #91fff2;
+  --tube-end: #3e8ea6;
+}
+
+.chime-gold {
+  --tube-mid: #ffe089;
+  --tube-end: #bc7041;
+}
+
+.chime-lilac {
+  --tube-mid: #ddb8ff;
+  --tube-end: #6e6ab4;
+}
+
+.chime-pearl {
+  --tube-mid: #fbf7db;
+  --tube-end: #8bb2b2;
+}
+
+.sail {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 120px;
+  height: 180px;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: sailSway 5.6s ease-in-out infinite;
+}
+
+.sail-thread {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 95px;
+  background: rgba(255, 252, 222, 0.74);
+}
+
+.heart-glass {
+  position: absolute;
+  left: 50%;
+  top: 84px;
+  width: 74px;
+  height: 74px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9), transparent 18%),
+    linear-gradient(135deg, rgba(255, 135, 165, 0.88), rgba(255, 218, 123, 0.76));
+  box-shadow: 0 0 35px rgba(255, 146, 175, 0.78);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.heart-glass::before,
+.heart-glass::after {
+  position: absolute;
+  width: 74px;
+  aspect-ratio: 1;
+  content: "";
+  border-radius: 50%;
+  background: inherit;
+}
+
+.heart-glass::before {
+  left: -37px;
+}
+
+.heart-glass::after {
+  top: -37px;
+}
+
+.sound-ripples {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(50vw, 390px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.sound-ripples span {
+  position: absolute;
+  inset: 28%;
+  border: 1px solid rgba(255, 239, 181, 0.28);
+  border-radius: 50%;
+  animation: ripple 4.5s ease-out infinite;
+}
+
+.sound-ripples span:nth-child(2) {
+  animation-delay: 1.4s;
+}
+
+.sound-ripples span:nth-child(3) {
+  animation-delay: 2.8s;
+}
+
+.petal-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  width: 14px;
+  height: 22px;
+  border-radius: 70% 15% 70% 18%;
+  background: linear-gradient(160deg, #fff7f1, #ff98b9 50%, #ffd27c);
+  box-shadow: 0 0 18px rgba(255, 178, 195, 0.68);
+  opacity: 0.74;
+  transform: rotate(28deg);
+  animation: petalFloat linear infinite;
+}
+
+.foreground-flowers {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  height: 18%;
+  pointer-events: none;
+}
+
+.foreground-flowers span {
+  position: absolute;
+  bottom: -18px;
+  width: 120px;
+  height: 190px;
+  border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(circle at 50% 9%, #ffbad0 0 10%, transparent 11%),
+    radial-gradient(circle at 36% 18%, #f9ebad 0 7%, transparent 8%),
+    radial-gradient(circle at 64% 20%, #99efe3 0 8%, transparent 9%),
+    linear-gradient(90deg, transparent 48%, rgba(95, 150, 116, 0.7) 49% 51%, transparent 52%);
+  filter: drop-shadow(0 10px 18px rgba(5, 10, 18, 0.55));
+}
+
+.foreground-flowers span:nth-child(1) {
+  left: 5%;
+  scale: 0.86;
+}
+
+.foreground-flowers span:nth-child(2) {
+  left: 20%;
+  scale: 0.58;
+}
+
+.foreground-flowers span:nth-child(3) {
+  right: 22%;
+  scale: 0.7;
+}
+
+.foreground-flowers span:nth-child(4) {
+  right: 8%;
+  scale: 0.95;
+}
+
+.foreground-flowers span:nth-child(5) {
+  left: 49%;
+  scale: 0.48;
+}
+
+@keyframes wholeSway {
+  0%,
+  100% {
+    rotate: -1.8deg;
+  }
+
+  50% {
+    rotate: 2deg;
+  }
+}
+
+@keyframes chimeSwing {
+  0%,
+  100% {
+    rotate: -3.8deg;
+  }
+
+  50% {
+    rotate: 4.4deg;
+  }
+}
+
+@keyframes sailSway {
+  0%,
+  100% {
+    rotate: 5deg;
+  }
+
+  50% {
+    rotate: -7deg;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0.48;
+    transform: scale(0.35);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+@keyframes petalFloat {
+  0% {
+    translate: 0 -20px;
+    rotate: 0deg;
+  }
+
+  50% {
+    translate: 44px 70px;
+    rotate: 160deg;
+  }
+
+  100% {
+    translate: -18px 150px;
+    rotate: 340deg;
+  }
+}
+
+@keyframes stars {
+  0% {
+    opacity: 0.38;
+  }
+
+  100% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translateX(-4%) rotate(-5deg);
+  }
+
+  100% {
+    transform: translateX(5%) rotate(3deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .poem {
+    top: 28px;
+  }
+
+  .poem span {
+    max-width: 270px;
+    margin-top: 16px;
+  }
+
+  .windchime {
+    top: 56%;
+    width: 112vw;
+    height: 70svh;
+    transform: translate(-50%, -41%) scale(0.78);
+  }
+
+  .moon {
+    right: -18px;
+    top: 80px;
+  }
+
+  .foreground-flowers {
+    height: 14%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windchime,
+  .chime,
+  .sail,
+  .petal,
+  .sound-ripples span,
+  .aurora,
+  .windchime-scene::before {
+    animation: none;
+  }
+}
